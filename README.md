@@ -178,12 +178,13 @@ Headers:
 ```bash
 # Example: Generate signature for GET request
 METHOD="GET"
-PATH="/project-context-connector/snapshot/signed"
+# Do not call this PATH: that would replace the shell's own command search path.
+SIGNED_PATH="/project-context-connector/snapshot/signed"
 TIMESTAMP=$(date +%s)
 SECRET="your-secret-key"
 
 # Canonical string: METHOD + newline + PATH + newline + TIMESTAMP
-CANONICAL="${METHOD}\n${PATH}\n${TIMESTAMP}"
+CANONICAL="${METHOD}\n${SIGNED_PATH}\n${TIMESTAMP}"
 
 # Generate HMAC-SHA256 signature
 SIGNATURE=$(echo -n -e "$CANONICAL" | openssl dgst -sha256 -hmac "$SECRET" | cut -d' ' -f2)
