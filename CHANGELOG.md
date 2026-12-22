@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Security
+- The `project_context_snapshot` tool now requires the "access project context snapshot" permission. Before, it allowed any account that could reach the MCP server.
+
+### Fixed
+- `examples/curl-signed.sh` and the README signing example no longer overwrite the shell `PATH`.
+
 ## [1.2.0] - 2026-02-16
 
 ### Added

@@ -51,7 +51,7 @@ final class ProjectSnapshot extends ToolBase {
    * {@inheritdoc}
    */
   protected function checkAccess(array $values, AccountInterface $account, bool $return_as_object = FALSE): bool|AccessResultInterface {
-    $access = AccessResult::allowed();
+    $access = AccessResult::allowedIfHasPermission($account, 'access project context snapshot');
     return $return_as_object ? $access : $access->isAllowed();
   }
 
